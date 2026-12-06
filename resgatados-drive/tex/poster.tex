@@ -1,0 +1,160 @@
+\documentclass{article}
+\usepackage[paperwidth=90cm,paperheight=120cm,margin=0cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{anyfontsize}
+\usepackage{array}
+
+\definecolor{ufabcgreen}{RGB}{0,102,51}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \mid #2 \rangle}
+
+\begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\pagestyle{empty}
+\setlength{\unitlength}{1cm}
+
+\noindent\begin{picture}(90,120)
+  % 1. BANNER SUPERIOR VERDE (UFABC)
+  \put(0,105){\color{ufabcgreen}\rule{60.7cm}{15cm}}
+  
+  % 2. LOGOS OFICIAIS SUPERIORES (UFABC + USCS)
+  \put(60.67,105){\includegraphics[width=29.33cm,height=15cm]{assets/top_logos_oficial.png}}
+  
+  % 3. TITULO DO POSTER (Centralizado no banner verde, fontsize 64/76)
+  \put(1.6,112.5){%
+    \begin{minipage}[c][10.5cm][c]{57.5cm}
+      \fontsize{64}{76}\selectfont \bfseries \color{white}
+      INTRODUÇÃO À COMPUTAÇÃO QUÂNTICA:\\
+      FUNDAMENTOS E ALGORITMOS QUÂNTICOS\par
+    \end{minipage}%
+  }
+  
+  % 4. BANNER INFERIOR OFICIAL (FOOTER)
+  \put(0,0){\includegraphics[width=90cm,height=8.2cm]{assets/footer_oficial.png}}
+  
+  % 5. BLOCO DE AUTORIA E AFILIACAO
+  \put(3.5,103.7){%
+    \begin{minipage}[t]{83cm}
+      \begin{center}
+        {\fontsize{42}{50}\selectfont \bfseries Felipe Junqueira Leite\textsuperscript{1}, Prof. Dr. André Martin Timpanaro\textsuperscript{2} (Orientador)\par}\vspace{0.32cm}
+        {\fontsize{28}{34}\selectfont \textsuperscript{1}Aluno de Iniciação Científica Voluntária, \textsuperscript{2}Centro de Matemática, Computação e Cognição (CMCC)\par}\vspace{0.22cm}
+        {\fontsize{26}{32}\selectfont Fundação Universidade Federal do ABC (UFABC) -- Santo André, SP -- Brasil \quad \texttt{\{felipe.junqueira, andre.timpanaro\}@ufabc.edu.br}\par}
+      \end{center}
+    \end{minipage}%
+  }
+
+  % 6. COLUNA ESQUERDA (x=3.5cm, largura=40.5cm)
+  \put(3.5,99.2){%
+    \begin{minipage}[t]{40.5cm}
+      {\fontsize{44}{52}\selectfont \bfseries \color{ufabcgreen} OBJETIVOS\par}\vspace{0.22cm}
+      {\fontsize{31}{38}\selectfont
+      Conectar os fundamentos teóricos da Computação Quântica à implementação prática de circuitos em Python utilizando o framework IBM Qiskit (\texttt{AerSimulator}) [4]. A pesquisa investigou desde a formulação de qubits, Estados de Bell e emaranhamento até a Transformada de Fourier Quântica (QFT) e Estimação de Fase (QPE). Este trabalho destaca um recorte comparativo dos dois grandes marcos da aceleração quântica: o algoritmo de \textbf{Grover} (busca em bases não estruturadas) e o algoritmo de \textbf{Shor} (fatoração de inteiros).\par
+      }\vspace{0.24cm}
+
+      {\fontsize{44}{52}\selectfont \bfseries \color{ufabcgreen} INTRODUÇÃO\par}\vspace{0.22cm}
+      {\fontsize{31}{38}\selectfont
+      \textbf{1. O Qubit e a Esfera de Bloch:}\\
+      Diferente do bit clássico restrito a $0$ ou $1$, a unidade básica de informação quântica é o \textbf{qubit}, que admite superposições lineares dos estados de base: $\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$, com $|\alpha|^2 + |\beta|^2 = 1$, onde $\alpha$ e $\beta$ são amplitudes de probabilidade complexas. Geometricamente, qualquer estado puro pode ser representado na superfície da \textbf{Esfera de Bloch}, onde o polo norte é o estado $\ket{0}$, o polo sul é $\ket{1}$ e o equador reúne as superposições equiprováveis.\par\vspace{0.20cm}
+      \textbf{2. Superposição e Emaranhamento (Estado de Bell):}\\
+      As portas quânticas são operações unitárias (reversíveis) que modificam os qubits mantendo a superposição. Já a medição é uma operação não-unitária (irreversível) que destrói a superposição, colapsando o qubit em um bit clássico. A criação de correlações quânticas inicia-se com dois qubits em $\ket{00}$. A porta Hadamard ($H$) no primeiro qubit gera superposição ($\ket{0} \to \frac{\ket{0}+\ket{1}}{\sqrt{2}}$), atuando como controle lógico (``IF''). Em seguida, a porta CNOT inverte o qubit alvo se o controle for $\ket{1}$ (``THEN NOT''), gerando o Estado de Bell $\ket{\Phi^+} = \frac{\ket{00} + \ket{11}}{\sqrt{2}}$. Nesse estado inseparável, a medição de um dos qubits define instantaneamente o estado do outro, sem equivalente clássico.\par\vspace{0.18cm}
+      \textbf{3. Fase Relativa e Interferência Quântica:}\\
+      Diferente de probabilidades clássicas, amplitudes quânticas admitem sinais e fases. Os algoritmos quânticos estruturam-se para induzir \textbf{interferência construtiva} nas respostas desejadas e \textbf{interferência destrutiva} no cancelamento dos caminhos incorretos.\par
+      }\vspace{0.20cm}
+
+      \begin{center}
+        \includegraphics[height=9.0cm,keepaspectratio]{assets/Bloch_sphere.png}\par\vspace{0.12cm}
+        {\fontsize{24}{29}\selectfont \textbf{FIGURA 1:} Esfera de Bloch: representação geométrica dos estados puros de 1 qubit na superfície de uma esfera unitária.\par}
+      \end{center}
+      \vspace{0.14cm}
+
+      \begin{center}
+        \includegraphics[width=0.30\linewidth,keepaspectratio]{assets/bell_state.png}\par\vspace{0.12cm}
+        {\fontsize{24}{29}\selectfont \textbf{FIGURA 2:} Circuito do Estado de Bell $\ket{\Phi^+}$ no Qiskit: porta Hadamard ($H$) gera superposição e porta CNOT cria emaranhamento entre os qubits.\par}
+      \end{center}\par\vspace{0.20cm}
+
+      {\fontsize{44}{52}\selectfont \bfseries \color{ufabcgreen} MATERIAIS E MÉTODOS\par}\vspace{0.22cm}
+      {\fontsize{31}{38}\selectfont
+      \textbf{1. Algoritmo de Grover (Busca em Base Não Estruturada) [1]:}\\
+      Localiza um elemento alvo $\ket{\omega}$ em uma base não ordenada com $N = 2^n$ registros. Enquanto métodos clássicos exigem em média $N/2$ consultas ($\mathcal{O}(N)$), Grover encontra a resposta em apenas $\mathcal{O}(\sqrt{N})$ passos. A partir da superposição uniforme $\ket{s}$, o algoritmo aplica repetidamente duas etapas: o \textbf{Oráculo Quântico} ($U_\omega = I - 2\ket{\omega}\bra{\omega}$), que inverte exclusivamente o sinal da resposta correta ($\ket{\omega} \to -\ket{\omega}$), e o \textbf{Difusor} ($D = 2\ket{s}\bra{s} - I$), que inverte todas as amplitudes em relação à média. Essa reflexão geométrica amplifica sistematicamente a probabilidade do item correto até a medição final.\par\vspace{0.20cm}
+      \textbf{2. Algoritmo de Shor (Fatoração e Período Modular) [2]:}\\
+      Reduz a fatoração de um número composto $N = p \times q$ ao problema de encontrar o \textbf{período $r$} da função de exponenciação modular $f(k) = a^k \bmod N$, para um palpite coprimo $\text{mdc}(a, N) = 1$. A exponenciação modular entrelaça dois registradores para registrar o comportamento periódico da função. Em seguida, a \textbf{$\text{QFT}^{-1}$} cancela as fases desalinhadas por interferência e concentra a probabilidade nos múltiplos de $1/r$. Obtido um período $r$ par, os fatores primos são calculados classicamente em tempo polinomial $\mathcal{O}(n^3)$ via $\text{mdc}(a^{r/2} \pm 1, N)$.\par
+      }\vspace{0.20cm}
+
+      \begin{center}
+        {\fontsize{25}{30}\selectfont \textbf{TABELA 1:} Comparativo Direto: Algoritmo de Grover vs. Algoritmo de Shor\par}\vspace{0.16cm}
+        {\fontsize{23}{27}\selectfont
+        \setlength{\tabcolsep}{10pt}
+        \renewcommand{\arraystretch}{1.00}
+        \begin{tabular}{lll}
+          \toprule
+          \textbf{Característica} & \textbf{Algoritmo de Grover} & \textbf{Algoritmo de Shor} \\
+          \midrule
+          \textbf{Problema Resolvido} & Busca em base não estruturada & Fatoração de inteiros ($N = p \times q$) \\
+          \textbf{Princípio Quântico} & Inversão de fase e difusão na média & Periodicidade modular e $\text{QFT}^{-1}$ \\
+          \textbf{Estrutura dos Dados} & Não estruturado (sem padrão prévio) & Estrutura periódica (função modular) \\
+          \textbf{Custo Clássico} & $\mathcal{O}(N)$ consultas ($N$ itens) & Exponencial (intratável para RSA clássico) \\
+          \textbf{Custo Quântico} & $\mathcal{O}(\sqrt{N})$ passos & Polinomial $\mathcal{O}(n^3)$ portas ($n = \log_2 N$) \\
+          \textbf{Ganho de Velocidade} & \textbf{Aceleração Quadrática} & \textbf{Aceleração Exponencial} \\
+          \textbf{Impacto Prático} & Otimização e busca em grandes volumes & Criptoanálise (invalidação do RSA) \\
+          \bottomrule
+        \end{tabular}\par
+        }
+      \end{center}
+    \end{minipage}%
+  }
+
+  % 7. COLUNA DIREITA (x=46.0cm, largura=40.5cm)
+  \put(46.0,99.2){%
+    \begin{minipage}[t]{40.5cm}
+      {\fontsize{44}{52}\selectfont \bfseries \color{ufabcgreen} RESULTADOS E DISCUSSÕES\par}\vspace{0.22cm}
+      {\fontsize{31}{38}\selectfont
+      \textbf{1. Simulação da Busca de Grover ($N = 16$, $n = 4$ qubits):}\\
+      Implementou-se no Qiskit a busca pelo estado alvo $\omega = 5$ ($\ket{0101}$). Na superposição uniforme inicial, a chance de medir cada um dos 16 estados era de apenas $1/16 = 6{,}25\%$. Com $R = 3 \approx \frac{\pi}{4}\sqrt{16}$ repetições do Oráculo e do Difusor no \texttt{AerSimulator}, a interferência construtiva rotacionou o vetor de estado, concentrando mais de $96\%$ de probabilidade no estado procurado. Esse ganho quadrático reduz, por exemplo, uma busca em $1$ milhão de registros de $500.000$ consultas clássicas médias para cerca de apenas $785$ iterações quânticas ($\frac{\pi}{4}\sqrt{N} \approx \frac{\pi}{4}\times 1000 \approx 785$).\par
+      }\vspace{0.32cm}
+
+      \begin{center}
+        \includegraphics[width=0.90\linewidth]{assets/grover_circ.png}\par\vspace{0.14cm}
+        {\fontsize{24}{29}\selectfont \textbf{FIGURA 3:} Circuito do Algoritmo de Grover no Qiskit ($4$ qubits, $N = 16$): superposição inicial $H^{\otimes 4}$ seguida de $R = 3$ iterações de Oráculo e Difusor para isolar o estado alvo $\ket{0101}$ com mais de $96\%$ de probabilidade.\par}
+      \end{center}
+      \par\vspace{0.40cm}
+
+      {\fontsize{31}{38}\selectfont
+      \textbf{2. Fatoração de $N = 15$ pelo Algoritmo de Shor ($a = 7$, circuito de $8$ qubits):}\\
+      A fatoração de $N = 15$ reduz-se a obter o período de $f(k) = 7^k \bmod 15$. Essa multiplicação é feita pelo operador unitário $U\ket{y} = \ket{7y \bmod 15}$, que permuta os estados de forma reversível e sem colisões ($\text{mdc}(7, 15) = 1$) no ciclo $\ket{1} \to \ket{7} \to \ket{4} \to \ket{13} \to \ket{1}$, de período $r = 4$. No circuito de 8 qubits ($4$ de leitura e $4$ de alvo), a exponenciação controlada entrelaça cada expoente $k$ ao seu resto. Ao colapsar o alvo (por exemplo, em $\ket{1}$), restam na leitura apenas estados espaçados pelo período, como $\frac{1}{2}(\ket{0}+\ket{4}+\ket{8}+\ket{12})$. A $\text{QFT}^{-1}$ detecta esse espaçamento: por interferência, as fases desalinhadas se anulam e isolam picos nos múltiplos de $16/r = 4$, de onde a razão $y/16 = s/r$ revela $r = 4$. Como $r$ é par (se fosse ímpar, bastaria sortear outro $a$), a relação $7^4 - 1 = (7^2 - 1)(7^2 + 1) \equiv 0 \pmod{15}$ reparte os primos de $15$ entre os dois fatores, extraídos classicamente via $\text{mdc}$:
+      \begin{equation*}
+        \text{mdc}(7^{4/2} - 1, 15) = \text{mdc}(48, 15) = \mathbf{3} \qquad \text{e} \qquad \text{mdc}(7^{4/2} + 1, 15) = \text{mdc}(50, 15) = \mathbf{5}
+      \end{equation*}\par
+      }\vspace{0.32cm}
+
+      \begin{center}
+        \includegraphics[width=0.70\linewidth]{assets/shor_circuit.png}\par\vspace{0.14cm}
+        {\fontsize{24}{29}\selectfont \textbf{FIGURA 4:} Circuito do Algoritmo de Shor no Qiskit para fatorar $N = 15$ ($a = 7$): $4$ qubits de leitura em superposição, $4$ qubits de alvo com multiplicações modulares controladas ($U^1, U^2, U^4, U^8$) e $\text{QFT}^{-1}$ para extração do período $r = 4$.\par}
+      \end{center}
+      \par\vspace{0.40cm}
+
+      {\fontsize{44}{52}\selectfont \bfseries \color{ufabcgreen} CONCLUSÕES\par}\vspace{0.22cm}
+      {\fontsize{31}{38}\selectfont
+      Ao longo desta Iniciação Científica, o formalismo do Espaço de Hilbert deixou de ser apenas notação e tornou-se ferramenta de trabalho: cada conceito estudado foi traduzido em circuitos construídos e simulados no IBM Qiskit. Do qubit e do emaranhamento até a amplificação de amplitudes de Grover e a transformada de Fourier quântica de Shor, ficou claro que superposição, emaranhamento e interferência são, de fato, os recursos computacionais que sustentam a vantagem quântica, e que compreendê-los na prática é o primeiro passo para explorar o potencial dessa nova forma de computar.\par
+      }\vspace{0.40cm}
+
+      {\fontsize{44}{52}\selectfont \bfseries \color{ufabcgreen} REFERÊNCIAS\par}\vspace{0.20cm}
+      {\fontsize{22}{26}\selectfont
+      [1] GROVER, L. K. A fast quantum mechanical algorithm for database search. \textit{Proc. 28th ACM STOC}, p. 212--219, 1996.\par\vspace{0.10cm}
+      [2] SHOR, P. W. Algorithms for quantum computation: discrete logarithms and factoring. \textit{Proc. 35th IEEE FOCS}, p. 124--134, 1994.\par\vspace{0.10cm}
+      [3] NIELSEN, M. A.; CHUANG, I. L. \textit{Quantum Computation and Quantum Information}. Cambridge University Press, 2010.\par\vspace{0.10cm}
+      [4] LEITE, F. J. \textit{Quantum-Algorithms (Simulações em Qiskit)}. GitHub:\\ \texttt{github.com/felipejunqueira/Quantum-Algorithms}, 2026.\par
+      }
+    \end{minipage}%
+  }
+\end{picture}
+
+\end{document}

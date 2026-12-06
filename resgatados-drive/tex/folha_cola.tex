@@ -1,0 +1,320 @@
+\documentclass[8.5pt,a4paper]{extarticle}
+
+% --- PACOTES FUNDAMENTAIS ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage[scaled=0.91]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[
+  a4paper,
+  top=7mm,
+  bottom=7mm,
+  left=7mm,
+  right=7mm,
+  footskip=0mm
+]{geometry}
+
+\usepackage{multicol}
+\setlength{\columnsep}{4.5mm}
+\setlength{\columnseprule}{0.2pt}
+\def\columnseprulecolor{\color{black!15}}
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=10pt, topsep=1.2pt, partopsep=0pt, parsep=0.6pt}
+
+\usepackage[most]{tcolorbox}
+
+% --- CORES ESTRATÉGICAS ---
+\definecolor{icnavy}{RGB}{18, 52, 86}
+\definecolor{tealdeep}{RGB}{10, 80, 80}
+\definecolor{amberdark}{RGB}{175, 75, 0}
+\definecolor{boxbg}{RGB}{246, 248, 250}
+
+% --- ESTILO DE CAIXAS ---
+\tcbset{
+  falaGrover/.style={
+    colback=icnavy!4!white,
+    colframe=icnavy!80!black,
+    arc=1.2mm,
+    boxrule=0.5pt,
+    left=4pt, right=4pt, top=2.8pt, bottom=2.8pt, boxsep=1pt,
+    fontupper=\fontsize{8.0pt}{9.6pt}\selectfont
+  },
+  falaShor/.style={
+    colback=tealdeep!4!white,
+    colframe=tealdeep!80!black,
+    arc=1mm,
+    boxrule=0.4pt,
+    left=3.5pt, right=3.5pt, top=2.2pt, bottom=2.2pt, boxsep=0.8pt,
+    fontupper=\fontsize{7.6pt}{9.0pt}\selectfont
+  },
+  alertaBanca/.style={
+    colback=amberdark!6!white,
+    colframe=amberdark!90!black,
+    arc=1.2mm,
+    boxrule=0.6pt,
+    left=4pt, right=4pt, top=2.5pt, bottom=2.5pt, boxsep=1pt,
+    fontupper=\fontsize{7.8pt}{9.2pt}\selectfont
+  }
+}
+
+% --- ESPAÇAMENTO VERTICAL FINO ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.8pt plus 0.4pt minus 0.4pt}
+\pagestyle{empty}
+
+% --- MACROS DE TÍTULO ---
+\newcommand{\pageheader}[2]{
+  \begin{tcolorbox}[
+    colback=icnavy, colframe=icnavy, arc=0mm,
+    left=4pt, right=4pt, top=2.5pt, bottom=2.5pt, boxsep=0pt
+  ]
+    \textcolor{white}{\textbf{\fontsize{10.5pt}{11pt}\selectfont #1}} \hfill
+    \textcolor{white!80}{\fontsize{7.5pt}{8pt}\selectfont #2}
+  \end{tcolorbox}
+  \vspace{-1mm}
+}
+
+\newcommand{\pageheadershor}[2]{
+  \begin{tcolorbox}[
+    colback=tealdeep, colframe=tealdeep, arc=0mm,
+    left=4pt, right=4pt, top=2.5pt, bottom=2.5pt, boxsep=0pt
+  ]
+    \textcolor{white}{\textbf{\fontsize{10.5pt}{11pt}\selectfont #1}} \hfill
+    \textcolor{white!80}{\fontsize{7.5pt}{8pt}\selectfont #2}
+  \end{tcolorbox}
+  \vspace{-1mm}
+}
+
+\newcommand{\blocktitle}[1]{%
+  \vspace{2pt}%
+  {\raggedright\color{icnavy}\textbf{\fontsize{8.5pt}{9.5pt}\selectfont #1}\par}%
+}
+
+\newcommand{\blocktitleshor}[1]{%
+  \vspace{2.2pt}%
+  {\raggedright\color{tealdeep}\textbf{\fontsize{8.6pt}{9.6pt}\selectfont #1}\par}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% PÁGINA 1: ALGORITMO DE GROVER (BUSCA QUÂNTICA NÃO ESTRUTURADA)
+% ==============================================================================
+\pageheader{ALGORITMO DE GROVER --- GUIA DE APRESENTAÇÃO (FRENTE)}{Iniciação Científica UFABC | Alvo: $|0101\rangle$ ($N=16$, $4$ Qubits)}
+
+\begin{multicols}{2}
+\fontsize{8.1pt}{9.5pt}\selectfont
+
+\textbf{\color{icnavy}A Grande Ideia: O que o Algoritmo de Grover propõe?}
+O objetivo do Grover é encontrar um item específico dentro de uma lista bagunçada (dados não estruturados). No seu código, temos $4$ qubits, o que dá $16$ combinações possíveis (de $0000$ até $1111$), e nós queremos encontrar o estado $0101$ (que é o número $5$ em decimal).
+\begin{enumerate}
+  \item \textbf{Como um computador normal faz:} Olha um por um até achar (no pior caso, precisa de $16$ tentativas; na média, $8$).
+  \item \textbf{Como o plano do Grover funciona:}
+  \begin{itemize}
+    \item Coloca os $16$ estados ao mesmo tempo em superposição, todos começando com a mesma probabilidade ($6{,}25\%$, mesma altura no gráfico).
+    \item Usa uma dupla de blocos que trabalham juntos: o \textbf{Oráculo} e o \textbf{Difusor}.
+    \item O \textbf{Oráculo} acha o estado $0101$ e inverte o sinal dele para negativo (joga a sua amplitude para baixo).
+    \item O \textbf{Difusor} pega esse estado negativo e rebate ele lá para cima, fazendo a probabilidade dele crescer muito e a dos outros $15$ estados diminuir.
+    \item Repetindo essa dupla apenas $3$ vezes (pois $R \approx \frac{\pi}{4}\sqrt{16} \approx 3$), o estado $0101$ fica com quase $100\%$ de chance de sair na medição!
+  \end{itemize}
+\end{enumerate}
+
+\vspace{1pt}
+\textbf{\color{icnavy}O Roteiro do Seu Código (Em 4 Blocos Simples para a sua Cola)}
+
+\blocktitle{Bloco 1: O Oráculo --- O ``Marcador'' da Resposta (PASSO 1)}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} A gente cria um subcircuito chamado \texttt{oraculo} que usa portas \texttt{x} e uma porta Z controlada (\texttt{porta\_mcz}) para inverter o sinal apenas do estado $0101$.
+  \item \textbf{Por que tem \texttt{oraculo.x([1, 3])} antes e depois da \texttt{porta\_mcz}?} Porque a porta MCZ só funciona quando todos os qubits valem $1$ ($1111$). Como o nosso alvo é $0101$, aplicamos a porta $X$ (NOT) nas posições que são zero para transformar o $0101$ temporariamente em $1111$, acionamos a porta $Z$ para colocar o sinal negativo nele, e depois reaplicamos $X$ para devolver os zeros para o lugar original (isso se chama \textit{descomputação}).
+  \item \textbf{O que ele NÃO faz:} Se você medir os qubits logo depois do Oráculo, não adianta nada! Como a probabilidade é a amplitude ao quadrado, o sinal negativo some ($|{-a}|^2 = |a|^2$) e todo mundo continua empatado. Por isso precisamos do Difusor.
+\end{itemize}
+
+\begin{tcolorbox}[falaGrover]
+\textbf{FALE NA APRESENTAÇÃO:} ``Neste primeiro bloco eu construo o Oráculo. O papel dele não é dar a resposta final ainda, mas sim 'marcar' o nosso estado alvo 0101 invertendo a fase dele (colocando um sinal negativo na amplitude dele). Como a porta MCZ só dispara quando tudo é 1, eu uso as portas X antes e depois como uma máscara para ativar a inversão exatamente no estado 0101 e depois restaurar os qubits.''
+\end{tcolorbox}
+
+\columnbreak
+
+\blocktitle{Bloco 2: O Difusor --- O ``Amplificador'' da Resposta (PASSO 2)}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} Criamos um segundo subcircuito chamado \texttt{difusor}, formado por portas \texttt{h}, \texttt{x} e a \texttt{porta\_mcz} no meio.
+  \item \textbf{Para que ele serve:} Pega aquela marcação negativa que o Oráculo fez (invisível para a medição) e transforma em probabilidade real. Ele calcula a média de todas as amplitudes e espelha todo mundo em torno dessa média (\textit{Inversão sobre a Média} ou Reflexão de Householder: $2|s\rangle\langle s| - I$). Como só o $0101$ estava negativo lá embaixo, quando espelha, ele dispara lá para cima e os outros estados encolhem. \textbf{Atenção:} a reflexão não só inverte o sinal, ela \textit{amplifica}: como o alvo está abaixo da média, o espelho o joga para o mesmo tanto acima da média, e a média é puxada para baixo pelo negativo, então ele sobe mais do que a amplitude original ($\approx +2\times$ a média acima do valor invertido).
+\end{itemize}
+
+\begin{tcolorbox}[falaGrover]
+\textbf{FALE NA APRESENTAÇÃO:} ``No Passo 2 eu monto o Difusor. Como o Oráculo só mudou o sinal para negativo e o medidor quântico não enxerga sinal negativo, o Difusor faz uma operação matemática chamada inversão sobre a média. Ele pega o estado 0101 que estava negativo, reflete ele para cima aumentando muito a amplitude dele, e diminui a amplitude de todos os estados errados.''
+\end{tcolorbox}
+
+\blocktitle{Bloco 3: Montando o Circuito e o Loop de Repetições (PASSO 3)}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} Criamos o \texttt{circuito\_grover}, aplicamos a porta Hadamard (\texttt{h}) nos 4 qubits para criar a superposição inicial, e rodamos um laço \texttt{for} repetindo a dupla [Oráculo + Difusor] por $3$ rodadas.
+  \item \textbf{Por que repetimos exatamente 3 vezes (e não 1 vez ou 10 vezes)?}
+  \begin{itemize}
+    \item Porque a fórmula do número ótimo de repetições é $R \approx \frac{\pi}{4}\sqrt{N}$. Como temos $N = 16$ estados, $\sqrt{16} = 4$, e $\frac{\pi}{4} \times 4 = \pi \approx 3{,}14$ (arredondando, $3$ iterações).
+    \item \textbf{Pegadinha de Banca (Over-rotation):} No Grover, cada rodada gira o estado um pouquinho em direção à resposta certa. Se você rodar mais do que 3 vezes, ele passa do ponto (gira demais) e a probabilidade da resposta certa volta a cair! Por isso tem que parar estritamente na 3ª rodada.
+  \end{itemize}
+\end{itemize}
+
+\begin{tcolorbox}[falaGrover]
+\textbf{FALE NA APRESENTAÇÃO:} ``No Passo 3 eu monto o circuito completo. Primeiro aplico portas Hadamard nos 4 qubits para colocar os 16 estados em superposição com a mesma chance inicial. Depois, aplico o par Oráculo + Difusor 3 vezes seguidas, que é o número ótimo dado pela raiz quadrada de $N$ ($\frac{\pi}{4}\sqrt{16}\approx 3$). A cada rodada, a probabilidade do estado 0101 cresce mais até chegar perto de 100\%.''
+\end{tcolorbox}
+
+\blocktitle{Bloco 4: Medição e Resultado no Gráfico (\texttt{measure} e \texttt{AerSimulator})}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} Medimos os 4 qubits (\texttt{measure}), rodamos 1024 vezes (\texttt{shots=1024}) no simulador e pegamos o estado mais votado (\texttt{max}).
+\end{itemize}
+
+\begin{tcolorbox}[falaGrover]
+\textbf{FALE NA APRESENTAÇÃO:} ``Por fim, medimos os 4 qubits e rodamos a simulação. Olhando para o histograma, vemos que o estado 0101 (número 5) domina quase todas as medições (mais de 95\% das vezes), enquanto os outros 15 estados quase zeraram, provando que achamos o item em apenas 3 consultas em vez de testar os 16 itens.''
+\end{tcolorbox}
+
+\end{multicols}
+
+\vspace{-2.5mm}
+% --- PAINEL VISUAL: 8 PRINTS DA SIMULAÇÃO (GRID 4x2) ---
+\begin{tcolorbox}[
+  colback=black!2!white, colframe=icnavy!70!black, arc=1.2mm,
+  left=2pt, right=2pt, top=2pt, bottom=2pt, boxsep=0pt
+]
+{\centering \textbf{\fontsize{8.2pt}{9.2pt}\selectfont EVOLUÇÃO VISUAL DAS AMPLITUDES NA SIMULAÇÃO DO GROVER (PASSO A PASSO)}\par}
+\vspace{1.5pt}
+\begin{tabular}{@{}c@{\hspace{0.4mm}}c@{\hspace{0.4mm}}c@{\hspace{0.4mm}}c@{}}
+  \includegraphics[width=0.2475\textwidth]{images/grover_1_superposicao.png} &
+  \includegraphics[width=0.2475\textwidth]{images/grover_2_oraculo1.png} &
+  \includegraphics[width=0.2475\textwidth]{images/grover_3_difusor1.png} &
+  \includegraphics[width=0.2475\textwidth]{images/grover_4_oraculo2.png} \\
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont 0. Superposição ($+0.25$ / $6.2\%$)} &
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont 1. Oráculo 1 (Inverte $-0.25$)} &
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont 2. Difusor 1 (Salta $47.3\%$)} &
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont 3. Oráculo 2 (Inverte $-0.69$)} \\[2.5pt]
+  \includegraphics[width=0.2475\textwidth]{images/grover_5_difusor2.png} &
+  \includegraphics[width=0.2475\textwidth]{images/grover_6_oraculo3.png} &
+  \includegraphics[width=0.2475\textwidth]{images/grover_7_difusor3_max.png} &
+  \includegraphics[width=0.2475\textwidth]{images/grover_8_over_rotation.png} \\
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont 4. Difusor 2 (Salta $90.8\%$)} &
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont 5. Oráculo 3 (Inverte $-0.95$)} &
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont \color{red!80!black}6. Difusor 3 (PICO $96.1\%$!)} &
+  \textbf{\fontsize{6.8pt}{7.8pt}\selectfont 7. Over-rotation (4ª R: cai $58\%$)}
+\end{tabular}
+\end{tcolorbox}
+
+% ==============================================================================
+% PÁGINA 2: ALGORITMO DE SHOR (FATORAÇÃO E PERÍODO MODULAR)
+% ==============================================================================
+\newpage
+\pageheadershor{ALGORITMO DE SHOR --- GUIA DE APRESENTAÇÃO (VERSO)}{Iniciação Científica UFABC | Fatoração de $N=15$ com Base $a=7$}
+
+\begin{multicols}{2}
+\fontsize{8.3pt}{9.8pt}\selectfont
+
+\textbf{\color{tealdeep}A Grande Ideia: O que o Algoritmo de Shor propõe?}
+Nosso objetivo é descobrir quais dois números multiplicados dão $15$ (fatorar o $15$).  
+O computador quântico não sabe fatorar números diretamente. Então qual é o plano do Shor?
+\begin{enumerate}[leftmargin=12pt]
+  \item A matemática clássica diz que se a gente escolher um número menor que $15$ (no código, escolhemos o $7$) e calcular o resto da divisão de $7^1, 7^2, 7^3, 7^4\dots$ por $15$, os resultados formam uma sequência que se repete sempre do mesmo jeito: $1, 7, 4, 13$, e volta para $1$.
+  \item Ou seja, essa conta se repete de $4$ em $4$ vezes. Esse número $4$ é chamado de \textbf{período} ($r$).
+  \item Se você souber que o período é $4$, uma conta simples no final entrega os fatores $3$ e $5$ na hora via MDC clássico ($\gcd$):
+  $$\gcd(7^{4/2} - 1, 15) = \gcd(48, 15) = 3$$
+  $$\gcd(7^{4/2} + 1, 15) = \gcd(50, 15) = 5$$
+  \item Então o que o computador quântico faz? Ele serve única e exclusivamente para descobrir que o período é $4$, calculando todas as potências de $7$ ao mesmo tempo.
+\end{enumerate}
+
+\vspace{1.5pt}
+\textbf{\color{tealdeep}O Roteiro do Seu Código (Em 5 Blocos Simples para a sua Cola)}
+
+\blocktitleshor{Bloco 1: A escolha dos números e a função da conta (\texttt{construir\_matriz\_relogio\_modular})}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} A gente avisa o programa que quer fatorar o $N = 15$ usando o número $a = 7$, e cria a função/matriz que faz a conta $(7 \times \text{número}) \bmod 15$.
+\end{itemize}
+
+\begin{tcolorbox}[falaShor]
+\textbf{FALE NA APRESENTAÇÃO:} ``Pessoal, neste primeiro bloco eu defino o número 15 que quero fatorar e o número 7 que vou usar na conta. Logo abaixo, eu crio a matriz U. Os qubits sozinhos não sabem que eu quero dividir por 15, então essa matriz U é simplesmente a peça que guarda a conta de multiplicação por 7 módulo 15 para eu colocar dentro do circuito quântico.''
+\end{tcolorbox}
+
+\blocktitleshor{Bloco 2: A criação dos qubits e o ponto de partida (\texttt{QuantumCircuit}, portas \texttt{h} e \texttt{x})}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} A gente cria 8 qubits divididos em dois grupos: 4 qubits em cima (\texttt{qubits\_contagem}) e 4 qubits embaixo (\texttt{qubits\_alvo}). Nos de cima a gente passa a porta \texttt{h} (Hadamard) e no de baixo passa a porta \texttt{x} (NOT).
+\end{itemize}
+
+\begin{tcolorbox}[falaShor]
+\textbf{FALE NA APRESENTAÇÃO:} ``Aqui eu monto o circuito com dois grupos de 4 qubits. Os 4 qubits de cima recebem a porta Hadamard (h) para entrarem em superposição --- isso serve para o circuito testar vários valores ao mesmo tempo, e não um por um. Já os 4 qubits de baixo são onde a conta de multiplicação vai acontecer; eu aplico uma porta x ali só para o valor começar em 1 em vez de 0, porque se começasse em zero, 7 vezes 0 daria sempre zero e a conta não andaria.''
+\end{tcolorbox}
+
+\vfill\null
+\columnbreak
+
+\blocktitleshor{Bloco 3: Rodando a conta e gravando a repetição (O laço \texttt{for} com \texttt{porta\_cu})}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} A gente pega aquela peça de multiplicação ($U$) do Bloco 1 e aplica várias vezes nos qubits de baixo, mas controlada pelos qubits de cima ($U^{2^j}$).
+  \item \textbf{O que sai daqui (estado $\frac{1}{2}(|0\rangle+|4\rangle+|8\rangle+|12\rangle)$):} como $7^x \bmod 15$ repete a cada $4$, só os valores $x$ múltiplos de $r=4$ (0, 4, 8, 12 de 16) têm fase em sintonia. Os $4$ estados têm amplitude igual $\frac{1}{\sqrt4}=\frac12$ (cada um com $25\%$), espaçados de $16/4=4$. A $\text{QFT}^\dagger$ transforma esse "pente" de espaçamento $4$ em picos em $0,4,8,12$ ($=k\cdot16/r$), e $4/16=1/4$ revela $r=4$.
+  \item \textbf{O que ele NÃO faz:} Ele ainda não deixa a resposta pronta para ser lida; a informação do período está ``escondida'' na fase dos qubits de cima.
+\end{itemize}
+
+\begin{tcolorbox}[falaShor]
+\textbf{FALE NA APRESENTAÇÃO:} ``Este for é o coração quântico do código (chamado de Phase Kickback). Aqui os qubits de cima mandam os qubits de baixo fazerem a multiplicação por 7 módulo 15 várias vezes. Conforme os números lá embaixo vão se repetindo de 4 em 4, essa informação de repetição sobe e fica gravada na fase dos qubits de cima.''
+\end{tcolorbox}
+
+\blocktitleshor{Bloco 4: A Revelação da Resposta (\texttt{QFTGate.inverse()} e \texttt{measure})}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} A gente passa a porta $\text{QFT}^\dagger$ (Transformada de Fourier Quântica Inversa) nos qubits de cima e mede (\texttt{measure}), gerando o gráfico final.
+  \item \textbf{Como a QFT funciona por dentro (Caixa Preta aberta --- Fig. C):} Ela usa apenas 3 peças:
+  \begin{itemize}[leftmargin=8pt]
+    \item \textbf{Portas Hadamard ($H$):} Criam superposição e convertem fases em amplitudes (e vice-versa).
+    \item \textbf{Portas de Fase Controlada ($R_k$):} Aplicam rotações fracionárias $R_k = \text{diag}(1, e^{2\pi i / 2^k})$.
+    \item \textbf{Portas SWAP finais:} Invertem a ordem dos qubits para corrigir o \textit{endianness}.
+  \end{itemize}
+  Na $\text{QFT}^\dagger$ (inversa), basta inverter o sentido das rotações ($-R_k$) e a ordem das portas!
+\end{itemize}
+
+\begin{tcolorbox}[falaShor]
+\textbf{FALE NA APRESENTAÇÃO:} ``A repetição ficou gravada na fase dos qubits de cima. Aplicamos a QFT Inversa (QFT†) como um tradutor para cancelar respostas erradas e concentrar as probabilidades no período. Se a banca perguntar o que tem dentro da caixa preta da QFT: ela é formada só por portas Hadamard (H), rotações de fase ($R_k$) e portas SWAP no final!
+\end{tcolorbox}
+
+\blocktitleshor{Bloco 5: A Conta Final no Python (\texttt{Fraction} e \texttt{math.gcd})}
+\begin{itemize}
+  \item \textbf{O que está acontecendo aqui:} O computador quântico já terminou o trabalho dele e devolveu os resultados medidos (por exemplo, o número 4 em binário, $0100$). Agora o Python normal divide esse resultado por $16$ ($4/16$), simplifica a fração para $1/4$ (descobrindo que o período embaixo da fração é $4$) e usa o MDC (\texttt{math.gcd}) para achar o $3$ e o $5$.
+\end{itemize}
+
+\begin{tcolorbox}[falaShor]
+\textbf{FALE NA APRESENTAÇÃO:} ``Por fim, o computador quântico me entrega a leitura e eu volto para o Python clássico. O código pega o estado medido (como o 4), divide pelo total de 16 possibilidades (4/16) e simplifica a fração para 1/4. O número de baixo dessa fração me entrega o período, que é 4! Com o período 4 em mãos, o último if só joga esse valor na fórmula do Máximo Divisor Comum (gcd) com 15, e o programa imprime os dois fatores primos: 3 e 5.''
+\end{tcolorbox}
+
+\vspace{1.5pt}
+% --- ALERTA DE BANCA: NÃO CONFUNDIR AS PEÇAS ---
+\begin{tcolorbox}[alertaBanca]
+\textbf{\color{amberdark}ATENÇÃO NA BANCA --- NÃO MISTURE OS NOMES DOS DOIS ALGORITMOS:}\par
+\vspace{1pt}
+\begin{itemize}[leftmargin=8pt]
+  \item \textbf{Algoritmo de Grover (Busca):} As duas peças centrais são o \textbf{Oráculo} (inversão de fase) e o \textbf{Difusor} (inversão sobre a média).
+  \item \textbf{Algoritmo de Shor (Fatoração):} As duas peças centrais são o \textbf{Operador Modular ($U$)} com Phase Kickback e a \textbf{QFT Inversa ($\text{QFT}^\dagger$)} para decodificação da fase.
+\end{itemize}
+\end{tcolorbox}
+
+\end{multicols}
+
+\vspace{-2mm}
+% --- PAINEL VISUAL DO SHOR: GRÁFICO MODULAR + CIRCUITO QUÂNTICO (8 QUBITS) ---
+\begin{tcolorbox}[
+  colback=black!2!white, colframe=tealdeep!70!black, arc=1mm,
+  left=2pt, right=2pt, top=2pt, bottom=2pt, boxsep=0pt
+]
+{\centering \textbf{\fontsize{7.5pt}{8.5pt}\selectfont ESTRUTURA VISUAL DO SHOR: PERIODICIDADE MODULAR, CIRCUITO NO QISKIT E CAIXA PRETA DA QFT}\par}
+\vspace{1.5pt}
+\begin{tabular}{@{}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{}}
+  \includegraphics[width=0.31\textwidth, height=46mm, keepaspectratio]{images/grafico_shor_ic.png} &
+  \includegraphics[width=0.37\textwidth, height=46mm, keepaspectratio]{images/shor_circuit.png} &
+  \includegraphics[width=0.29\textwidth, height=46mm, keepaspectratio]{images/qft_circuit_info.png} \\
+  \textbf{\fontsize{6.0pt}{7.0pt}\selectfont A. Período Clássico ($7^x \bmod 15$)} &
+  \textbf{\fontsize{6.0pt}{7.0pt}\selectfont B. Circuito Geral (8 Qubits)} &
+  \textbf{\fontsize{6.0pt}{7.0pt}\selectfont C. Caixa Preta: Circuito da QFT}
+\end{tabular}
+\end{tcolorbox}
+
+\end{document}
