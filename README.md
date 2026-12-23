@@ -4,7 +4,7 @@ This repository brings together clean, modular, and richly documented implementa
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1kZGYeHcZ014jM8A2tuBPwZPFd99C_N-d?usp=sharing)
 [![Official IC Project](https://img.shields.io/badge/Official%20Research%20Report-PDF-red?logo=adobeacrobatreader)](./Projeto_Oficial_IC.pdf)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 > [!NOTE]  
 > 📄 **Official Academic Monograph:** For the complete theoretical framework, analytical derivations, and full research report, access the [📄 Projeto Oficial de Iniciação Científica (PDF)](./Projeto_Oficial_IC.pdf).
